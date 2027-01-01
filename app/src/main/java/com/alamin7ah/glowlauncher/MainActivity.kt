@@ -23,6 +23,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -250,6 +251,7 @@ private fun HomeScreen(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun LibraryScreen(
     apps: List<LauncherApp>, search: String, onSearch: (String) -> Unit,
@@ -285,7 +287,7 @@ private fun LibraryScreen(
             val groups = listOf(
                 "Suggestions" to apps.take(8),
                 "Social" to apps.filter { it.category == ApplicationInfo.CATEGORY_SOCIAL },
-                "Creativity" to apps.filter { it.category == ApplicationInfo.CATEGORY_IMAGE or it.category == ApplicationInfo.CATEGORY_AUDIO },
+                "Creativity" to apps.filter { it.category in setOf(ApplicationInfo.CATEGORY_IMAGE, ApplicationInfo.CATEGORY_AUDIO) },
                 "Productivity & Finance" to apps.filter { it.category == ApplicationInfo.CATEGORY_PRODUCTIVITY },
                 "Games" to apps.filter { it.category == ApplicationInfo.CATEGORY_GAME },
                 "Utilities" to apps.filter { it.category == ApplicationInfo.CATEGORY_UNDEFINED || it.category == ApplicationInfo.CATEGORY_MAPS }
