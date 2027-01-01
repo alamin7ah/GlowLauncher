@@ -183,8 +183,8 @@ private fun HomeScreen(
     var dragY by remember { mutableFloatStateOf(0f) }
 
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
-        StatusLine()
-        Spacer(Modifier.height(18.dp))
+        if (page == 0) ClockWidget()
+        Spacer(Modifier.height(10.dp))
         Box(
             Modifier.weight(1f).fillMaxWidth()
                 .pointerInput(page, pages) {
@@ -252,6 +252,33 @@ private fun HomeScreen(
 }
 
 @OptIn(ExperimentalLayoutApi::class)
+
+@Composable
+private fun ClockWidget() {
+    val time by produceState(initialValue = currentTime(), key1 = Unit) {
+        while (true) { value = currentTime(); kotlinx.coroutines.delay(1_000) }
+    }
+    val date = remember { SimpleDateFormat("EEE, MMM d", Locale.getDefault()).format(Date()) }
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = 22.dp, vertical = 7.dp)
+            .clip(RoundedCornerShape(27.dp)).background(Glass)
+            .padding(horizontal = 20.dp, vertical = 15.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column {
+            Text(date, color = White.copy(.82f), fontSize = 13.sp, fontWeight = FontWeight.Medium)
+            Text(time, color = White, fontSize = 43.sp, fontWeight = FontWeight.Light, letterSpacing = (-1).sp)
+            Text("Make today beautiful", color = White.copy(.72f), fontSize = 11.sp)
+        }
+        Box(
+            Modifier.size(66.dp).clip(CircleShape)
+                .background(Brush.linearGradient(listOf(Color(0xFFB8E8F5), Color(0xFF6C9DF0)))),
+            contentAlignment = Alignment.Center
+        ) { Text("✦", color = White, fontSize = 34.sp) }
+    }
+}
+
 @Composable
 private fun LibraryScreen(
     apps: List<LauncherApp>, search: String, onSearch: (String) -> Unit,
