@@ -129,10 +129,6 @@ private fun GlowHome() {
         }
         if (!library) {
             Text("Swipe up for App Library", color = Color.White.copy(.7f), fontSize = 11.sp, modifier = Modifier.align(Alignment.BottomCenter).padding(bottom = 100.dp))
-            Box(Modifier.fillMaxSize().pointerInput(Unit) {
-                var total = 0f
-                detectHorizontalDragGestures(onDragEnd = { total = 0f }, onHorizontalDrag = { c, d -> total += d; c.consume(); if (kotlin.math.abs(total) > 90f) { page = (page + if (total < 0) 1 else -1).coerceIn(0,2); total = 0f } })
-            })
         }
         if (!library) {
             Box(Modifier.align(Alignment.BottomEnd).padding(end = 20.dp, bottom = 142.dp).size(46.dp).clip(CircleShape).background(Glass).clickable { library = true }, contentAlignment = Alignment.Center) {
@@ -156,8 +152,7 @@ private fun AppTile(app: LaunchApp, onClick: (LaunchApp) -> Unit) {
 }
 
 @Composable
-private fun AppIcon(app: LaunchApp, size: Int) {
-    val context = LocalContext.current
+private fun AppIcon(app: LaunchApp, size: Int, onClick: (() -> Unit)? = null) {
     val bitmap = remember(app.packageName) {
         val drawable = app.icon
         val bmp = android.graphics.Bitmap.createBitmap(size * 3, size * 3, android.graphics.Bitmap.Config.ARGB_8888)
@@ -166,7 +161,7 @@ private fun AppIcon(app: LaunchApp, size: Int) {
         drawable.draw(canvas)
         androidx.compose.ui.graphics.asImageBitmap(bmp)
     }
-    androidx.compose.foundation.Image(bitmap, contentDescription = app.label, modifier = Modifier.size(size.dp).clip(RoundedCornerShape(18.dp)))
+    androidx.compose.foundation.Image(bitmap, contentDescription = app.label, modifier = Modifier.size(size.dp).clip(RoundedCornerShape(18.dp)).then(if (onClick != null) Modifier.clickable { onClick() } else Modifier))
 }
 
 private fun launch(context: android.content.Context, packageName: String) {
