@@ -2,6 +2,8 @@ name: Build Glow Launcher APK
 on:
   push:
     branches: [native-launcher]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
