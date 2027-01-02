@@ -251,8 +251,6 @@ private fun HomeScreen(
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
-
 @Composable
 private fun ClockWidget() {
     val time by produceState(initialValue = currentTime(), key1 = Unit) {
@@ -279,6 +277,7 @@ private fun ClockWidget() {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun LibraryScreen(
     apps: List<LauncherApp>, search: String, onSearch: (String) -> Unit,
