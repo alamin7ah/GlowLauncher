@@ -32,11 +32,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -242,7 +240,7 @@ private fun HomeScreen(
                 Modifier.size(52.dp).clip(RoundedCornerShape(17.dp))
                     .background(White.copy(.19f)).clickable { onOpenLibrary() },
                 contentAlignment = Alignment.Center
-            ) { Icon(Icons.Default.Apps, "All apps", tint = White, modifier = Modifier.size(27.dp)) }
+            ) { Icon(Icons.Default.Search, "All apps", tint = White, modifier = Modifier.size(27.dp)) }
         }
         Text(
             "Swipe up for App Library", color = White.copy(.72f), fontSize = 11.sp,
